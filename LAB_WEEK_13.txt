@@ -1,0 +1,58 @@
+1) Pentingnya MVVM dan Representasi File
+A. Mengapa MVVM Penting?
+Pola arsitektur MVVM (Model-View-ViewModel) penting karena memungkinkan Anda untuk memisahkan UI (User Interface) dan business logic. Pemisahan ini memiliki beberapa keuntungan utama:
+
+- Kemudahan Pemeliharaan
+Ketika kita perlu mendesain ulang UI atau memperbarui Model/logika bisnis, kita hanya perlu menyentuh komponen yang relevan tanpa memengaruhi komponen aplikasi lainnya.
+
+- Kemudahan Pengujian (Testing)
+Hal ini membuat kode kita lebih mudah untuk diuji (testable) dan memudahkan penambahan fitur baru.
+
+- Skalabilitas
+MVVM berguna dalam menciptakan aplikasi besar yang menggunakan banyak data dan views.
+
+
+B. Representasi File dalam MVVM
+Setiap komponen dalam MVVM diwakili oleh file atau sekelompok file dalam proyek:
+
+- Model
+Ini merepresentasikan data layer. File yang termasuk dalam lapisan ini adalah data class yang digunakan sebagai entitas (Movie.kt), komponen database (MovieDao.kt, MovieDatabase.kt), dan pengelola sumber data (MovieRepository.kt).
+
+- View
+Ini adalah UI yang bertanggung jawab untuk menampilkan data kepada pengguna. File yang merepresentasikan View adalah Activity (MainActivity.kt) dan file layout XML (activity_main.xml).
+
+- ViewModel
+Ini bertugas untuk mengambil data dari Model dan kemudian menyediakannya ke View. File yang termasuk dalam komponen ini adalah MovieViewModel.kt.
+
+
+2) Efisiensi Data Binding Dibandingkan Metode Normal
+Data Binding lebih efisien daripada menggunakan metode normal (seperti findViewById) karena Data Binding memungkinkan ViewModel untuk berkomunikasi secara langsung dengan Views. Hal ini dicapai tanpa memerlukan penggunaan FindViewById atau cara serupa, sehingga secara signifikan mengurangi boilerplate code di Activity/Fragment.
+
+
+3) Pentingnya Pola Singleton dalam Implementasi Database
+Pola Singleton diimplementasikan pada deklarasi Database (MovieDatabase.kt) dan ini sangat krusial karena tiga alasan utama:
+
+- Satu Instance Tunggal
+Singleton memastikan bahwa hanya ada 1 (single instance) dari Database yang beroperasi di seluruh multiple threads aplikasi.
+
+- Mencegah Race Conditions
+Penggunaan mekanisme seperti synchronized() dan @Volatile pada instance database berfungsi untuk mencegah Race Conditions dan menjamin bahwa nilai instance selalu up-to-date dan konsisten di semua execution threads.
+
+- Efisiensi Biaya
+Pola ini penting karena menciptakan instance baru dari Database adalah mahal (expensive).
+
+
+4) Pentingnya Pola Repository
+Pola Repository adalah pola desain yang penting karena memiliki fungsi ganda terkait data aplikasi:
+
+- Sinkronisasi
+Pola ini menyediakan mekanisme untuk sinkronisasi data aplikasi antara web service (API) dan database lokal (Room). Hal ini memastikan bahwa data di database lokal akan selalu up to date dengan data terbaru dari web service.
+
+- Akses Offline
+Pola ini juga memungkinkan pengguna untuk mengakses aplikasi meskipun tidak ada koneksi internet (offline) dengan menyajikan data yang telah di-cache di database lokal.
+
+
+5) Alternatif Selain WorkManager untuk Refresh Database
+Masalah yang diangkat di Bagian 3 adalah perlunya refresh Database secara berkala dengan data terbaru dari API, bahkan ketika aplikasi sedang tidak dibuka.
+
+Berdasarkan Modul ini, WorkManager adalah mekanisme yang diimplementasikan untuk mengatasi masalah tersebut. Tidak ada cara alternatif lain selain menggunakan WorkManager yang disebutkan atau diuraikan dalam tutorial untuk menjadwalkan fetch data dan refresh database pada interval tertentu ketika aplikasi berada di background. WorkManager secara khusus dirancang untuk menjalankan tugas background yang resilient dan constrained (seperti memerlukan koneksi internet).
