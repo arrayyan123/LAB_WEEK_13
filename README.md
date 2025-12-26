@@ -1,12 +1,5 @@
 # LAB\_WEEK\_13 - MVVM, Repository, Room, & WorkManager for Data Persistence
 
-**Link Google Drive**
-
-[Keseluruhan Project](https://drive.google.com/drive/u/5/folders/1CgmF23CVRzYFQPoHMg_FHQT98gJ7RjwU)
-
-[Images & Screenshots](https://drive.google.com/drive/u/5/folders/1p21juHSt-ve3JZ3Aa5ClJtzShRk2FHjd)
-
-[APK File](https://drive.google.com/drive/u/5/folders/1P0yElvJYx45juPWBEyHZF5nflUVMOkR7)
 
 ## Commit History
 
